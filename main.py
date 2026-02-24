@@ -6,7 +6,7 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_crefentials = True,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -50,4 +50,5 @@ def delete_student(student_id:int):
         if student.id == student_id:
             del students[index]
             return {"message":"Student delete"}
+
     return {"Error":"Student Not Define"}
